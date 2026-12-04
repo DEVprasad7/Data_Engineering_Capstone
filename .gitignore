@@ -1,14 +1,38 @@
 # Virtual environments
 .venv/
 venv/
+env/
 
-# Python cache
+# Python cache & artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
 
+# Testing & type-checking caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Large datasets
-*.zip
+# Logs, temporary outputs & databases
+logs/
+*.log
+*.sqlite
+*.db
+tmp/
 
-# Environment variables
+# Environment variables & IDE
 .env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+
+# Large archives
+*.zip
+*.tar.gz
