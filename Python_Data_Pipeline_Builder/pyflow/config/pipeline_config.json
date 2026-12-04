@@ -1,0 +1,50 @@
+{
+  "pipeline_name": "pyflow_core_etl",
+  "version": "1.0.0",
+  "base_dir": ".",
+  "dataset_dir": "Exports",
+  "output_dir": "output",
+  "log_dir": "logs",
+  "log_level": "INFO",
+  "chunk_size": 50000,
+  "retry": {
+    "max_attempts": 3,
+    "backoff_factor": 2.0
+  },
+  "datasets": {
+    "gdp": {
+      "path": "Exports/cleaned_gdp.csv",
+      "format": "csv",
+      "required_columns": ["Country Name", "Year", "Value"],
+      "drop_duplicates": true,
+      "missing_strategy": {
+        "Value": "median"
+      },
+      "rolling_window": {
+        "column": "Value",
+        "window": 3,
+        "group_by": "Country Name"
+      },
+      "export_formats": ["csv", "parquet"]
+    },
+    "covid": {
+      "path": "Exports/cleaned_COVID-19_2021.json",
+      "format": "json",
+      "lines": false,
+      "required_columns": ["date", "county", "state"],
+      "drop_duplicates": true,
+      "export_formats": ["json", "parquet"]
+    },
+    "taxi": {
+      "path": "Exports/cleaned_y_tripdata_2026-01.paraquet",
+      "format": "parquet",
+      "required_columns": ["tpep_pickup_datetime", "PULocationID", "fare_amount"],
+      "query_filter": "fare_amount >= 0",
+      "drop_duplicates": true,
+      "export_formats": ["parquet", "csv"]
+    }
+  },
+  "database": {
+    "sqlite_path": "output/pyflow_warehouse.db"
+  }
+}
